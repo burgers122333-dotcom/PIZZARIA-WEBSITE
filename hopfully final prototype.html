@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Cueva del Queso — Cocina boliviana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6EFE1;
+    --paper-dark:#EDE2CC;
+    --ink:#241A14;
+    --ink-soft:#5A4B3E;
+    --saffron:#E8A33D;
+    --chili:#B8351E;
+    --palm:#3F5C3B;
+    --line:rgba(36,26,20,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{display:block; width:100%; height:100%; object-fit:cover;}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+
+  /* NAV */
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 32px; max-width:1080px; margin:0 auto;
+  }
+  .brand{font-family:'Fraunces', serif; font-size:21px; font-weight:600;}
+  .brand span{color:var(--chili);}
+  .nav-links{display:flex; gap:32px; font-size:15px; color:var(--ink-soft);}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--palm); color:var(--paper);
+    padding:11px 22px; border-radius:3px; font-size:14px; font-weight:500;
+    border:1px solid var(--palm);
+  }
+  .btn.chili{background:var(--chili); border-color:var(--chili);}
+  .btn.outline{background:transparent; color:var(--ink); border:1px solid var(--line);}
+
+  /* HERO */
+  .hero{
+    display:grid; grid-template-columns:1.1fr 0.9fr; align-items:center;
+    gap:56px; padding:40px 32px 88px; max-width:1080px; margin:0 auto;
+  }
+  .eyebrow{
+    font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--chili); font-weight:600; margin-bottom:18px;
+  }
+  .hero h1{font-size:52px; line-height:1.06; margin-bottom:20px;}
+  .hero p{font-size:17px; color:var(--ink-soft); max-width:420px; margin-bottom:32px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .hero-art{
+    position:relative; aspect-ratio:4/5; border-radius:6px; overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .hero-tag{
+    position:absolute; bottom:16px; left:16px; background:var(--paper);
+    padding:12px 16px; border-radius:4px; font-size:13px;
+    box-shadow:0 6px 18px rgba(36,26,20,0.18);
+  }
+  .hero-tag strong{display:block; font-family:'Fraunces',serif; font-size:16px;}
+
+  /* MARQUEE STRIP */
+  .strip{
+    background:var(--ink); color:var(--paper); padding:14px 0;
+    overflow:hidden; white-space:nowrap; font-size:14px; letter-spacing:0.03em;
+  }
+  .strip span{padding:0 28px; color:var(--saffron);}
+
+  /* MENU */
+  .section{padding:80px 32px; max-width:1080px; margin:0 auto;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:40px; gap:24px; flex-wrap:wrap;}
+  .section-head h2{font-size:34px;}
+  .section-head p{color:var(--ink-soft); font-size:15px; max-width:340px;}
+
+  .menu-list{display:grid; gap:0; border-top:1px solid var(--line);}
+  .menu-item{
+    display:grid; grid-template-columns:auto 1fr auto; align-items:baseline; gap:18px;
+    padding:20px 0; border-bottom:1px solid var(--line);
+  }
+  .menu-item .num{font-size:13px; color:var(--chili); font-family:'Fraunces',serif;}
+  .menu-item .name{font-family:'Fraunces',serif; font-size:19px;}
+  .menu-item .desc{grid-column:2; font-size:14px; color:var(--ink-soft); margin-top:2px;}
+  .menu-item .price{font-size:15px; font-weight:500; white-space:nowrap;}
+
+  /* GALLERY */
+  .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .gallery .g1{aspect-ratio:1/1; border-radius:4px; overflow:hidden;}
+  .gallery .g2{aspect-ratio:1/1; border-radius:4px; overflow:hidden;}
+  .gallery .g3{aspect-ratio:1/1; border-radius:4px; overflow:hidden;}
+
+  /* INFO / CONTACT */
+  .info{
+    background:var(--ink); color:var(--paper); border-radius:8px;
+    padding:52px; display:grid; grid-template-columns:1fr 1fr; gap:40px;
+  }
+  .info h2{color:var(--paper); font-size:28px; margin-bottom:10px;}
+  .info-col p{color:#C9BDAE; font-size:14px; margin-bottom:6px;}
+  .info-label{font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--saffron); margin-bottom:8px; font-weight:600;}
+  .info .btn{margin-top:20px;}
+
+  footer{
+    text-align:center; padding:36px 32px 48px; font-size:13px; color:var(--ink-soft);
+  }
+  footer .credit{margin-top:6px; font-size:12px; opacity:0.7;}
+
+  @media (max-width:760px){
+    .nav-links{display:none;}
+    .hero{grid-template-columns:1fr; padding-top:16px;}
+    .hero h1{font-size:38px;}
+    .info{grid-template-columns:1fr; padding:32px;}
+    .gallery{grid-template-columns:1fr 1fr;}
+    .gallery .g3{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">La Cueva <span>del Queso</span></div>
+  <div class="nav-links">
+    <a href="#menu">Menú</a>
+    <a href="#galeria">Galería</a>
+    <a href="#contacto">Ubicación</a>
+  </div>
+  <a class="btn chili" href="#contacto">Reservar mesa</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Cocina casera boliviana · Santa Cruz</div>
+    <h1>El sabor de siempre, en tu mesa de siempre.</h1>
+    <p>Platos preparados como en casa, con recetas de familia. Abrimos todos los días desde las 5:00 hasta las 21:30.</p>
+    <div class="hero-actions">
+      <a class="btn chili" href="https://wa.me/59171363151" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn outline" href="#menu">Ver el menú</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="https://recetinas.com/wp-content/uploads/2023/03/pizza-al-estilo-neoyorquino.jpg" alt="Pizza recién horneada">
+    <div class="hero-tag"><strong>Más pedida</strong>Pizza Cuatro Quesos</div>
+  </div>
+</section>
+
+<div class="strip">
+  <marquee behavior="scroll" scrollamount="4">
+    <span>PEDIDOS PARA LLEVAR</span><span>DELIVERY</span><span>RESERVAS POR WHATSAPP</span><span>VENGA A LA CUEVA</span><span>PEDIDOS PARA LLEVAR</span><span>DELIVERY</span><span>RESERVAS POR WHATSAPP</span>
+  </marquee>
+</div>
+
+<section class="section" id="menu">
+  <div class="section-head">
+    <h2>Nuestro menú</h2>
+    <p>Una selección de nuestros platos más pedidos, con ingredientes frescos del mercado cada día.</p>
+  </div>
+  <div class="menu-list">
+    <div class="menu-item">
+      <div class="num">01</div>
+      <div>
+        <div class="name">Pizza Cuatro Quesos</div>
+      </div>
+      <div class="price">Bs 60-80</div>
+    </div>
+    <div class="menu-item">
+      <div class="num">02</div>
+      <div>
+        <div class="name">Pizza Peperoni</div>
+      </div>
+      <div class="price">Bs 60-80</div>
+    </div>
+    <div class="menu-item">
+      <div class="num">03</div>
+      <div>
+        <div class="name">Pizza Hawaiana</div>
+      </div>
+      <div class="price">Bs 60-80</div>
+    </div>
+    <div class="menu-item">
+      <div class="num">04</div>
+      <div>
+        <div class="name">Pizza Pollo BBQ</div>
+      </div>
+      <div class="price">Bs 60-80</div>
+    </div>
+    <div class="menu-item">
+      <div class="num">05</div>
+      <div>
+        <div class="name">Pizza Carne & Tocino</div>
+      </div>
+      <div class="price">Bs 65-85</div>
+    </div>
+    <div class="menu-item">
+      <div class="num">06</div>
+      <div>
+        <div class="name">Pizza Salsa Blanca</div>
+      </div>
+      <div class="price">Bs 60-80</div>
+    </div>
+    <div class="menu-item">
+      <div class="num">07</div>
+      <div>
+        <div class="name">Hamburguesa</div>
+        <div class="desc">Contiene lechuga, tomate, queso y salsa de la casa.</div>
+      </div>
+      <div class="price">Bs 30</div>
+    </div>
+    <div class="menu-item">
+      <div class="num">08</div>
+      <div>
+        <div class="name">Pollo Pipoca</div>
+      </div>
+      <div class="price">Bs 30</div>
+    </div>
+    <div class="menu-item">
+      <div class="num">09</div>
+      <div>
+        <div class="name">Flautas</div>
+      </div>
+      <div class="price">Bs 35</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="galeria">
+  <div class="section-head">
+    <h2>Así se vive La Cueva del Queso</h2>
+  </div>
+  <div class="gallery">
+    <div class="g1"><img src="https://images.unsplash.com/photo-1571066811602-716837d681de?auto=format&fit=crop&w=500&q=80" alt="Pizza con queso derretido"></div>
+    <div class="g2"><img src="https://images.unsplash.com/photo-1548365328-9f547fb0953b?auto=format&fit=crop&w=500&q=80" alt="Pizza recién cortada"></div>
+    <div class="g3"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?auto=format&fit=crop&w=500&q=80" alt="Pizza artesanal"></div>
+  </div>
+</section>
+
+<section class="section" id="contacto">
+  <div class="info">
+    <div class="info-col">
+      <div class="info-label">Ubicación</div>
+      <h2>Visítanos hoy</h2>
+      <p>Carretera Camiri, Basilio, Santa Cruz de la Sierra</p>
+      <p>Martes, miércoles, viernes, sábado y domingo · 17:00 – 21:30</p>
+      <div id="estado-badge" style="display:inline-block; margin-top:6px; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600;">Cargando...</div>
+      <div style="margin-top:20px;">
+        <a class="btn chili" href="https://wa.me/59171363151" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+      </div>
+    </div>
+    <div class="info-col">
+      <div class="info-label">Pedidos y delivery</div>
+      <h2>Directo a tu casa</h2>
+      <p>Hacemos entregas en toda la zona en menos de 30 minutos.</p>
+      <p>Tel / WhatsApp: +591 71363151</p>
+      <a class="btn outline" style="color:var(--paper); border-color:#5a4b3e;" href="#menu">Ver menú completo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  La Cueva del Queso · Santa Cruz de la Sierra, Bolivia
+  <div class="credit">Sitio de demostración — así se vería tu negocio en línea.</div>
+</footer>
+
+<script>
+  (function(){
+    const badge = document.getElementById('estado-badge');
+    const now = new Date();
+    const dia = now.getDay(); // 0=Domingo, 1=Lunes, 2=Martes, 3=Miércoles, 4=Jueves, 5=Viernes, 6=Sábado
+    const diasAbiertos = [0, 2, 3, 5, 6]; // Domingo, Martes, Miércoles, Viernes, Sábado
+    const minutosAhora = now.getHours() * 60 + now.getMinutes();
+    const apertura = 17 * 60;       // 5:00pm
+    const cierre = 21 * 60 + 30;    // 9:30pm
+
+    const dentroDeHorario = minutosAhora >= apertura && minutosAhora <= cierre;
+    const abierto = diasAbiertos.includes(dia) && dentroDeHorario;
+
+    if (abierto) {
+      badge.textContent = 'ABIERTO';
+      badge.style.background = 'rgba(63,92,59,0.15)';
+      badge.style.color = '#3F5C3B';
+    } else {
+      badge.textContent = 'CERRADO';
+      badge.style.background = 'rgba(184,53,30,0.15)';
+      badge.style.color = '#B8351E';
+    }
+  })();
+</script>
+</body>
+</html>
